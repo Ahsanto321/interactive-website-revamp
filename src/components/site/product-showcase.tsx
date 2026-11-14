@@ -14,7 +14,6 @@ import {
   Paperclip,
   Play,
   Plus,
-  Search,
   Send,
   Settings2,
   Sparkles,
@@ -73,7 +72,7 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
 
   return (
     <div ref={ref} className="relative">
-      <button
+      <Button variant="ghost"
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
@@ -83,7 +82,7 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
         <current.icon className="size-3.5 text-primary" />
         <span className="font-medium">{current.name}</span>
         <ChevronDown className={cn("size-3 transition-transform", open && "rotate-180")} />
-      </button>
+      </Button>
       <AnimatePresence>
         {open && (
           <motion.ul
@@ -96,7 +95,7 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
           >
             {MODELS.map((m) => (
               <li key={m.id}>
-                <button
+                <Button variant="ghost"
                   type="button"
                   role="option"
                   aria-selected={m.id === value}
@@ -112,7 +111,7 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
                     <span className="block text-muted-foreground">{m.tagline}</span>
                   </span>
                   {m.id === value && <Check className="size-3.5 text-primary" />}
-                </button>
+                </Button>
               </li>
             ))}
           </motion.ul>
@@ -203,14 +202,14 @@ function ChatPanel({ model }: { model: string }) {
 
       <div className="flex flex-wrap gap-2 px-4 pb-2 md:px-6">
         {["Refactor my code", "Is Ollama private?", "Plan my launch"].map((s) => (
-          <button
+          <Button variant="ghost"
             key={s}
             type="button"
             onClick={() => setInput(s)}
             className="rounded-full border border-border-strong px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
           >
             {s}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -225,14 +224,14 @@ function ChatPanel({ model }: { model: string }) {
             className="min-w-0 flex-1 bg-transparent py-1 text-sm outline-none placeholder:text-muted-foreground"
           />
           <Mic className="hidden size-4 shrink-0 text-muted-foreground sm:block" />
-          <button
+          <Button variant="ghost"
             type="submit"
             disabled={!input.trim() || streaming}
             aria-label="Send message"
             className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-primary text-primary-foreground transition-all hover:brightness-110 active:scale-95 disabled:opacity-40"
           >
             <Send className="size-3.5" />
-          </button>
+          </Button>
         </div>
       </form>
     </div>
@@ -299,7 +298,7 @@ function CodePanel() {
       <div className="flex min-w-0 flex-col">
         <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2">
           <span className="font-mono text-xs text-muted-foreground">src/hooks/use-user.ts</span>
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={state === "done" ? () => setState("idle") : run}
             disabled={state === "working"}
@@ -313,7 +312,7 @@ function CodePanel() {
               <Wand2 className="size-3.5" />
             )}
             {state === "working" ? "Refactoring…" : state === "done" ? "Reset" : "Refactor with Pupil"}
-          </button>
+          </Button>
         </div>
         <div className="scrollbar-none flex-1 overflow-auto p-4 font-mono text-[12px] leading-6">
           <AnimatePresence mode="wait">
@@ -493,7 +492,7 @@ export function ProductShowcase() {
                   <Sparkles className="size-3.5" /> Interactive preview
                 </div>
                 {TABS.map((t) => (
-                  <button
+                  <Button variant="ghost"
                     key={t.id}
                     type="button"
                     onClick={() => setTab(t.id)}
@@ -511,7 +510,7 @@ export function ProductShowcase() {
                     )}
                     <t.icon className="relative size-4" />
                     <span className="relative">{t.label}</span>
-                  </button>
+                  </Button>
                 ))}
                 <div className="mt-5 px-2.5 text-[11px] uppercase tracking-wider text-muted-foreground">
                   Recent
@@ -521,13 +520,13 @@ export function ProductShowcase() {
                     {c}
                   </div>
                 ))}
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() => setTab("chat")}
                   className="mt-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-border-strong py-2 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                 >
                   <Plus className="size-3.5" /> New chat
-                </button>
+                </Button>
               </aside>
 
               {/* main */}
@@ -536,7 +535,7 @@ export function ProductShowcase() {
                   {/* mobile tabs */}
                   <div className="scrollbar-none flex gap-1 overflow-x-auto md:hidden">
                     {TABS.map((t) => (
-                      <button
+                      <Button variant="ghost"
                         key={t.id}
                         type="button"
                         onClick={() => setTab(t.id)}
@@ -547,7 +546,7 @@ export function ProductShowcase() {
                         )}
                       >
                         <t.icon className="size-4" />
-                      </button>
+                      </Button>
                     ))}
                   </div>
                   <span className="hidden text-sm font-medium capitalize md:inline">

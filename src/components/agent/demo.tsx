@@ -189,7 +189,7 @@ export function Demo() {
           <div className="border-t border-hairline p-4 sm:p-5">
             <div className="mb-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
               {examplePrompts.map((p) => (
-                <button
+                <Button variant="ghost"
                   key={p}
                   type="button"
                   disabled={busy}
@@ -197,7 +197,7 @@ export function Demo() {
                   className="shrink-0 cursor-pointer rounded-full border border-hairline px-3.5 py-1.5 text-xs text-muted-foreground transition-all hover:border-primary/50 hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {p}
-                </button>
+                </Button>
               ))}
             </div>
             <form onSubmit={onSubmit} className="flex items-center gap-2 rounded-2xl border border-input bg-background/60 p-1.5 pl-4 transition-colors focus-within:border-primary/60">
