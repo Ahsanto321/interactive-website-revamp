@@ -10,6 +10,8 @@ const COLUMNS = [
       { label: "Models", to: "/models" },
       { label: "Integrations", to: "/integrations" },
       { label: "Download", to: "/download" },
+      { label: "Pricing", to: "/pricing" },
+      { label: "How it works", to: "/how-it-works" },
     ],
   },
   {

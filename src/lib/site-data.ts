@@ -26,8 +26,10 @@ export const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/features", label: "Features" },
   { to: "/models", label: "Models" },
+  { to: "/how-it-works", label: "How it works" },
+  { to: "/pricing", label: "Pricing" },
   { to: "/integrations", label: "Integrations" },
-  { to: "/docs", label: "Documentation" },
+  { to: "/docs", label: "Docs" },
 ] as const;
 
 export type Feature = {

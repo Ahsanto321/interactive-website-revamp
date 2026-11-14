@@ -4,6 +4,11 @@ import { FeaturesBento } from "@/components/site/features-bento";
 import { ModelsSection } from "@/components/site/models-section";
 import { ProductShowcase } from "@/components/site/product-showcase";
 import { WhyPupil } from "@/components/site/why-pupil";
+import { TrustedTech } from "@/components/agent/trusted-tech";
+import { HowItWorks } from "@/components/agent/how-it-works";
+import { Demo } from "@/components/agent/demo";
+import { Pricing } from "@/components/agent/pricing";
+import { FAQ } from "@/components/agent/faq";
 import { CtaSection } from "@/components/site/cta-section";
 
 export const Route = createFileRoute("/")({
@@ -31,10 +36,15 @@ function Index() {
   return (
     <>
       <Hero />
+      <TrustedTech />
       <FeaturesBento />
+      <HowItWorks />
+      <Demo />
       <ProductShowcase />
       <ModelsSection />
       <WhyPupil />
+      <Pricing />
+      <FAQ />
       <CtaSection />
     </>
   );
