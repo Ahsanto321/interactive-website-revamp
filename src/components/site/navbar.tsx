@@ -20,26 +20,33 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    const media = window.matchMedia("(min-width: 1100px)");
+    const onResize = () => { if (media.matches) setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    media.addEventListener("change", onResize);
     return () => {
       document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      media.removeEventListener("change", onResize);
     };
   }, [open]);
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "site-nav fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled || open
           ? "border-b border-border bg-background/70 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
+      <nav className={cn("mx-auto flex max-w-7xl items-center justify-between px-5 transition-[height] duration-300 md:px-8", scrolled ? "h-16" : "h-20")}>
         <Link to="/" aria-label="Pupil Agent home" onClick={() => setOpen(false)}>
           <PupilLogo />
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-0 min-[1100px]:flex">
           {NAV_LINKS.map((l) => (
             <li key={l.to}>
               <Link
@@ -53,11 +60,9 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 min-[1100px]:flex">
           <Button asChild variant="ghost" size="sm" className="text-muted-foreground">
-            <a href="https://github.com" target="_blank" rel="noreferrer">
-              GitHub
-            </a>
+            <Link to="/sign-in">Sign in</Link>
           </Button>
           <Button asChild variant="hero" size="sm" className="rounded-lg px-4">
             <Link to="/download">
@@ -66,15 +71,16 @@ export function Navbar() {
           </Button>
         </div>
 
-        <button
+        <Button variant="subtle" size="icon"
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex size-10 items-center justify-center rounded-lg border border-border-strong text-foreground md:hidden"
+          aria-controls="mobile-menu"
+          className="size-10 min-[1100px]:hidden"
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        </Button>
       </nav>
 
       <AnimatePresence>
@@ -84,7 +90,8 @@ export function Navbar() {
             animate={{ opacity: 1, height: "calc(100dvh - 4rem)" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden md:hidden"
+            id="mobile-menu"
+            className="overflow-y-auto bg-background min-[1100px]:hidden"
           >
             <ul className="flex flex-col gap-1 px-5 pt-4">
               {NAV_LINKS.map((l, i) => (

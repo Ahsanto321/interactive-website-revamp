@@ -1,36 +1,25 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, ArrowDown, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Particles } from "./particles";
 import { HeroPreview } from "./hero-preview";
-
-const ease = [0.22, 1, 0.36, 1] as const;
-const HEADLINE = ["Your AI.", "Your Workflow.", "Your Rules."];
+import crystal from "@/assets/pupil-crystal.asset.json";
+import { easeOut } from "./motion";
 
 export function Hero() {
+  const reduce = useReducedMotion();
+  const entrance = { initial: reduce ? false as const : { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: reduce ? 0 : 0.65, ease: easeOut } };
   return (
-    <section className="relative overflow-hidden pb-28 pt-32 md:pb-36 md:pt-40">
-      {/* animated background */}
-      <div className="absolute inset-0 -z-10 bg-grid mask-radial" aria-hidden />
-      <div className="absolute inset-0 -z-10 bg-hero-glow" aria-hidden />
-      <div
-        className="absolute left-1/2 top-24 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-violet/25 blur-[120px] animate-pulse-soft"
-        aria-hidden
-      />
-      <Particles className="-z-10" />
-
-      <div className="mx-auto flex max-w-7xl flex-col items-center px-5 text-center md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-        >
+    <section className="premium-hero relative isolate overflow-hidden pb-16 pt-28 md:pb-20 md:pt-32">
+      <img src={crystal.url} alt="" aria-hidden className="hero-crystal" fetchPriority="high" />
+      <div className="hero-flutes" aria-hidden />
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center px-5 text-center md:px-8">
+        <motion.div {...entrance}>
           <Link
             to="/models"
             className="group inline-flex items-center gap-2 rounded-full border border-border-strong bg-secondary/50 py-1 pl-1 pr-3 text-xs text-muted-foreground backdrop-blur transition-colors hover:border-primary/40 hover:text-foreground"
           >
-            <span className="inline-flex items-center gap-1 rounded-full bg-gradient-primary px-2 py-0.5 font-medium text-primary-foreground">
+            <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 font-medium text-primary-glow">
               <Sparkles className="size-3" /> New
             </span>
             Pupil Nova is now available
@@ -38,35 +27,19 @@ export function Hero() {
           </Link>
         </motion.div>
 
-        <h1 className="mt-8 flex max-w-5xl flex-wrap justify-center gap-x-[0.28em] text-balance text-5xl font-semibold leading-[1.02] sm:text-6xl md:text-7xl lg:text-[5.5rem]">
-          {HEADLINE.map((word, i) => (
-            <motion.span
-              key={word}
-              initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.8, delay: 0.1 + i * 0.14, ease }}
-              className={i === 2 ? "text-gradient animate-gradient" : undefined}
-            >
-              {word}
-            </motion.span>
-          ))}
-        </h1>
+        <motion.h1 {...entrance} className="mt-6 text-balance font-display text-6xl font-semibold leading-[1.05] sm:text-7xl md:text-8xl lg:text-[100px]">Pupil Agent</motion.h1>
+        <motion.p {...entrance} className="mt-4 text-balance font-display text-2xl font-medium sm:text-3xl md:text-4xl">Your AI. Your workflow. <span className="text-primary-glow">Your rules.</span></motion.p>
 
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.55, ease }}
-          className="mt-6 max-w-2xl text-pretty text-lg text-muted-foreground md:text-xl"
+          {...entrance}
+          className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg"
         >
-          Meet Pupil Agent — a powerful AI workspace built to think, code, create, and get things
-          done.
+          Think clearly. Build confidently. Bring every model and every task into one workspace.
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.7, ease }}
-          className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
+          {...entrance}
+          className="mt-7 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
         >
           <Button asChild variant="hero" size="xl" className="group w-full sm:w-auto">
             <Link to="/download">
@@ -75,15 +48,13 @@ export function Hero() {
             </Link>
           </Button>
           <Button asChild variant="glass" size="xl" className="w-full sm:w-auto">
-            <Link to="/features">Explore Features</Link>
+            <Link to="/features">Explore Pupil <ArrowDown className="size-4" /></Link>
           </Button>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 60, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.85, ease }}
-          className="mt-20 w-full"
+          {...entrance}
+          className="mt-12 w-full md:mt-14"
         >
           <HeroPreview />
         </motion.div>
