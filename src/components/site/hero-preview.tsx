@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import {
   Bot,
   CircleCheck,
@@ -31,13 +31,14 @@ const SCRIPT = [
   },
 ];
 
-function useTypewriter() {
+function useTypewriter(active: boolean) {
   const [step, setStep] = useState(0);
   const [typed, setTyped] = useState("");
   const [phase, setPhase] = useState<"typing" | "thinking" | "reply">("typing");
-  const current = SCRIPT[step % SCRIPT.length]!;
+  const current = SCRIPT[step % SCRIPT.length] ?? SCRIPT[0];
 
   useEffect(() => {
+    if (!active || !current) return;
     let t: ReturnType<typeof setTimeout>;
     if (phase === "typing") {
       if (typed.length < current.prompt.length) {
@@ -55,20 +56,23 @@ function useTypewriter() {
       }, 4200);
     }
     return () => clearTimeout(t);
-  }, [typed, phase, current.prompt]);
+  }, [typed, phase, current, active]);
 
   return { typed, phase, current };
 }
 
 export function HeroPreview() {
-  const { typed, phase, current } = useTypewriter();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.15 });
+  const reduce = useReducedMotion();
+  const { typed, phase, current } = useTypewriter(inView && !reduce);
+  if (!current) return null;
 
   return (
-    <div className="relative mx-auto w-full max-w-5xl">
+    <div ref={ref} className="relative mx-auto w-full max-w-5xl text-left">
       {/* glow under the window */}
-      <div className="absolute -inset-x-10 -top-10 bottom-0 -z-10 rounded-[40px] bg-gradient-primary opacity-25 blur-3xl" />
 
-      <div className="border-glow overflow-hidden rounded-2xl bg-surface shadow-card">
+      <div className="overflow-hidden rounded-lg border border-border-strong bg-surface shadow-card">
         {/* window chrome */}
         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
           <span className="size-3 rounded-full bg-muted" />
@@ -79,7 +83,7 @@ export function HeroPreview() {
           </span>
         </div>
 
-        <div className="grid min-h-[340px] grid-cols-1 sm:grid-cols-[56px_1fr] md:min-h-[400px] md:grid-cols-[200px_1fr]">
+        <div className="grid h-[360px] grid-cols-1 sm:grid-cols-[56px_1fr] md:h-[370px] md:grid-cols-[180px_1fr]">
           {/* sidebar */}
           <aside className="hidden flex-col gap-1 border-r border-border bg-sidebar p-2 sm:flex md:p-3">
             <div className="mb-3 hidden items-center gap-2 px-2 md:flex">
@@ -108,7 +112,7 @@ export function HeroPreview() {
           </aside>
 
           {/* chat */}
-          <div className="flex flex-col">
+          <div className="flex min-h-0 min-w-0 flex-col">
             <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
               <span className="text-sm font-medium">Launch planning</span>
               <span className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-secondary/60 px-2 py-1 text-xs text-muted-foreground">
@@ -116,7 +120,7 @@ export function HeroPreview() {
               </span>
             </div>
 
-            <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
+            <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 md:p-6">
               <div className="flex gap-3">
                 <PupilMark className="size-7 shrink-0 rounded-lg" />
                 <p className="rounded-2xl rounded-tl-sm bg-card px-4 py-2.5 text-sm text-muted-foreground">
@@ -124,7 +128,7 @@ export function HeroPreview() {
                 </p>
               </div>
 
-              {phase !== "typing" && (
+              {(phase !== "typing" || reduce) && (
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -144,7 +148,7 @@ export function HeroPreview() {
                 </motion.div>
               )}
 
-              {phase === "reply" && (
+              {(phase === "reply" || reduce) && (
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -168,7 +172,7 @@ export function HeroPreview() {
               <div className="flex items-center gap-2 rounded-xl border border-border-strong bg-card px-3 py-2.5">
                 <Paperclip className="size-4 text-muted-foreground" />
                 <span className="flex-1 truncate text-sm">
-                  {phase === "typing" ? (
+                  {phase === "typing" && !reduce ? (
                     <>
                       {typed}
                       <span className="ml-px inline-block h-4 w-px translate-y-0.5 bg-primary animate-blink" />
@@ -187,7 +191,8 @@ export function HeroPreview() {
       </div>
 
       {/* floating glass panels */}
-      <div className="glass absolute -left-6 top-72 hidden w-56 rounded-xl p-3 shadow-card animate-float lg:block xl:-left-16">
+      <div className="mt-3 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
+      <div className="glass hidden rounded-lg p-3 sm:block">
         <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
           <Bot className="size-3.5 text-primary" /> Agent · running
         </div>
@@ -197,7 +202,7 @@ export function HeroPreview() {
         </div>
       </div>
 
-      <div className="glass absolute -right-6 top-10 hidden w-52 rounded-xl p-3 shadow-card animate-float-slow lg:block xl:-right-14">
+      <div className="glass rounded-lg p-3">
         <div className="flex items-center justify-between text-xs">
           <span className="text-muted-foreground">Pupil Nova</span>
           <span className="inline-flex items-center gap-1 text-success">
@@ -213,13 +218,13 @@ export function HeroPreview() {
       </div>
 
       <div
-        className="glass absolute -bottom-8 right-10 hidden rounded-xl px-4 py-3 font-mono text-xs shadow-card animate-float lg:block"
-        style={{ animationDelay: "-3s" }}
+        className="glass hidden items-center rounded-lg px-4 py-3 font-mono text-xs sm:flex"
       >
         <span className="text-primary">+ 142</span>
         <span className="mx-2 text-muted-foreground">/</span>
         <span className="text-destructive">− 38</span>
         <span className="ml-3 text-muted-foreground">tests passing ✓</span>
+      </div>
       </div>
     </div>
   );

@@ -31,7 +31,6 @@ export function SpotlightCard({
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100"
         className="spotlight-reflection pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100"
       />
       <div className="relative h-full">{children}</div>

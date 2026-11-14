@@ -87,12 +87,11 @@ export function Demo() {
       <SectionHeading
         eyebrow="Interactive preview"
         title="See Pupil in Action."
-        description="Pick a prompt or type your own. This is a scripted preview that shows how a conversation with Pupil flows."
+        description="A little clarity. A thoughtful plan. A conversation that moves things forward."
       />
 
       <Reveal delay={0.1} className="relative mx-auto mt-14 max-w-3xl">
-        <div aria-hidden className="absolute -inset-8 -z-10 rounded-[3rem] bg-primary/15 blur-3xl" />
-        <div className="overflow-hidden rounded-3xl border border-hairline bg-surface shadow-card">
+        <div className="overflow-hidden rounded-lg border border-border-strong bg-surface shadow-card">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-hairline px-5 py-3.5">
             <div className="flex items-center gap-3">
@@ -175,7 +174,7 @@ export function Demo() {
                         <motion.span
                           key={d}
                           className="size-1.5 rounded-full bg-primary-glow"
-                          animate={{ y: [0, -3, 0], opacity: [0.4, 1, 0.4] }}
+                          animate={reduce ? { opacity: 1 } : { y: [0, -3, 0], opacity: [0.4, 1, 0.4] }}
                           transition={{ duration: 0.9, repeat: Infinity, delay: d * 0.15 }}
                         />
                       ))}

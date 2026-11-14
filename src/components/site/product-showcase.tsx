@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Bot,
   Check,
@@ -28,6 +28,7 @@ import { PupilMark } from "./logo";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 import { StatusBadge } from "./models-section";
+import { Button } from "@/components/ui/button";
 
 type Tab = "chat" | "code" | "agent" | "settings";
 type Msg = { role: "user" | "assistant"; text: string; model?: string };
@@ -58,7 +59,7 @@ function pickReply(prompt: string) {
 function ModelSelector({ value, onChange }: { value: string; onChange: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const current = MODELS.find((m) => m.id === value) ?? MODELS[0]!;
+  const current = MODELS.find((m) => m.id === value) ?? MODELS[0];
 
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -67,6 +68,8 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
   }, []);
+
+  if (!current) return null;
 
   return (
     <div ref={ref} className="relative">
@@ -121,6 +124,9 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
 
 /* ---------------- Chat ---------------- */
 function ChatPanel({ model }: { model: string }) {
+  const reduce = useReducedMotion();
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
   const modelName = MODELS.find((m) => m.id === model)?.name ?? "Pupiill";
   const [messages, setMessages] = useState<Msg[]>([
     { role: "user", text: "How should I structure a new TanStack project?" },
@@ -135,7 +141,7 @@ function ChatPanel({ model }: { model: string }) {
   const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
+    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "auto" });
   }, [messages]);
 
   const submit = (e?: FormEvent) => {
@@ -145,10 +151,15 @@ function ChatPanel({ model }: { model: string }) {
     setInput("");
     setStreaming(true);
     const reply = pickReply(text);
+    if (reduce) {
+      setMessages((m) => [...m, { role: "user", text }, { role: "assistant", model: modelName, text: reply }]);
+      setStreaming(false);
+      return;
+    }
     setMessages((m) => [...m, { role: "user", text }, { role: "assistant", model: modelName, text: "" }]);
     let i = 0;
     const id = setInterval(() => {
-      i += 3;
+      i += 6;
       setMessages((m) => {
         const copy = [...m];
         const last = copy[copy.length - 1];
@@ -159,7 +170,8 @@ function ChatPanel({ model }: { model: string }) {
         clearInterval(id);
         setStreaming(false);
       }
-    }, 18);
+    }, 36);
+    timer.current = id;
   };
 
   return (
@@ -249,10 +261,13 @@ const FIXED = [
 ];
 
 function CodePanel() {
+  const reduce = useReducedMotion();
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const [state, setState] = useState<"idle" | "working" | "done">("idle");
   const run = () => {
     setState("working");
-    setTimeout(() => setState("done"), 1400);
+    timer.current = setTimeout(() => setState("done"), reduce ? 0 : 1400);
   };
   const lines = state === "done" ? FIXED : ORIGINAL;
 
@@ -348,11 +363,13 @@ const STEPS = [
 ];
 
 function AgentPanel() {
+  const reduce = useReducedMotion();
   const [done, setDone] = useState(0);
   useEffect(() => {
-    const id = setInterval(() => setDone((d) => (d >= STEPS.length + 2 ? 0 : d + 1)), 1100);
+    if (reduce) { setDone(STEPS.length); return; }
+    const id = setInterval(() => setDone((d) => Math.min(STEPS.length, d + 1)), 1100);
     return () => clearInterval(id);
-  }, []);
+  }, [reduce]);
   const progress = Math.min(done, STEPS.length) / STEPS.length;
 
   return (
@@ -460,11 +477,11 @@ export function ProductShowcase() {
               A workspace that <span className="text-gradient">actually works.</span>
             </>
           }
-          description="This isn't a screenshot. Switch tabs, change models, send a message, run the agent."
+          description="One place for your conversations, code, agents, and models."
         />
 
         <Reveal className="mt-16" y={40}>
-          <div className="border-glow overflow-hidden rounded-2xl bg-surface shadow-card">
+          <div className="overflow-hidden rounded-lg border border-border-strong bg-surface shadow-card">
             <div className="grid h-[640px] grid-cols-1 md:h-[600px] md:grid-cols-[220px_1fr]">
               {/* sidebar */}
               <aside className="hidden flex-col gap-1 border-r border-border bg-sidebar p-3 md:flex">
@@ -473,8 +490,7 @@ export function ProductShowcase() {
                   <span className="font-display text-sm font-semibold">Pupil Agent</span>
                 </div>
                 <div className="mb-3 flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs text-muted-foreground">
-                  <Search className="size-3.5" /> Search
-                  <kbd className="ml-auto rounded bg-secondary px-1.5 font-mono text-[10px]">⌘K</kbd>
+                  <Sparkles className="size-3.5" /> Interactive preview
                 </div>
                 {TABS.map((t) => (
                   <button
@@ -535,7 +551,7 @@ export function ProductShowcase() {
                     ))}
                   </div>
                   <span className="hidden text-sm font-medium capitalize md:inline">
-                    {TABS.find((t) => t.id === tab)?.label}
+                    {TABS.find((t) => t.id === tab)?.label} <span className="ml-2 text-xs text-muted-foreground">Simulated demo</span>
                   </span>
                   <ModelSelector value={model} onChange={setModel} />
                 </div>
