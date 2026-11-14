@@ -78,7 +78,7 @@ export function Footer() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-muted-foreground sm:flex-row md:px-8">
           <span>© {new Date().getFullYear()} Pupil AI. All rights reserved.</span>
-          <span className="font-mono">Built for builders.</span>
+          <div className="flex items-center gap-4"><Link to="/privacy" className="hover:text-foreground">Privacy</Link><Link to="/terms" className="hover:text-foreground">Terms</Link><span className="hidden font-mono sm:inline">Built for builders.</span></div>
         </div>
       </div>
     </footer>

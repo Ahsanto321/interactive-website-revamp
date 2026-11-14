@@ -17,7 +17,7 @@ function GetStartedPage() {
   return (
     <AuthCard
       title="Get started with Pupil"
-      subtitle="Request early access and be among the first to put Pupil to work."
+      subtitle="Early access is coming soon. This preview does not save your details."
       submitLabel="Request early access"
       fields={[
         { id: "name", label: "Name", type: "text", placeholder: "Ada Lovelace", autoComplete: "name" },

@@ -1,4 +1,5 @@
 import { motion, useReducedMotion, type Variants } from "motion/react";
+import { Fragment } from "react";
 import { cn } from "@/lib/utils";
 import { easeOut } from "@/components/site/motion";
 export { Reveal, easeOut } from "@/components/site/motion";
@@ -40,16 +41,17 @@ export function TextReveal({
       aria-label={text}
     >
       {words.map((word, i) => (
+        <Fragment key={`${word}-${i}`}>
         <motion.span
-          key={`${word}-${i}`}
           aria-hidden
           className={cn("inline-block will-change-transform", wordClassName)}
           variants={wordVariants}
           transition={{ duration: reduce ? 0 : 0.55, ease: easeOut }}
         >
           {word}
-          {i < words.length - 1 ? " " : ""}
         </motion.span>
+        {i < words.length - 1 ? " " : ""}
+        </Fragment>
       ))}
     </motion.span>
   );

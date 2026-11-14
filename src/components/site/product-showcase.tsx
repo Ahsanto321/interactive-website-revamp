@@ -103,7 +103,7 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
                     onChange(m.id);
                     setOpen(false);
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors hover:bg-accent"
+                  className="h-auto min-h-11 flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors hover:bg-accent"
                 >
                   <m.icon className="size-4 text-primary" />
                   <span className="flex-1">
