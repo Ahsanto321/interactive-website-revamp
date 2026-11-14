@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-secondary/50 px-3 py-1 text-xs font-medium text-muted-foreground">
-      <span className="size-1.5 rounded-full bg-primary animate-pulse-soft" />
+      <span className="size-1.5 rounded-full bg-primary-glow" />
       {children}
     </span>
   );

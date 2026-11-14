@@ -25,17 +25,13 @@ export function SpotlightCard({
       ref={ref}
       onMouseMove={onMove}
       className={cn(
-        "group/spot relative overflow-hidden rounded-3xl border border-hairline bg-surface card-sheen shadow-card transition-colors duration-500 hover:border-border",
+        "premium-card group/spot relative overflow-hidden rounded-lg border border-hairline bg-surface card-sheen shadow-card hover:border-border-strong",
         className,
       )}
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100"
-        style={{
-          background:
-            "radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%)",
-        }}
+        className="spotlight-reflection pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100"
       />
       <div className="relative h-full">{children}</div>
     </div>

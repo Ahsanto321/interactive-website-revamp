@@ -45,10 +45,9 @@ export function AuthCard({
     <section className="relative flex min-h-[100svh] items-center justify-center px-5 pb-16 pt-32">
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-grid mask-radial opacity-50" />
-        <div className="absolute left-1/2 top-1/4 size-[520px] -translate-x-1/2 rounded-full bg-primary/20 blur-[120px] animate-aurora" />
       </div>
       <Reveal className="w-full max-w-md">
-        <div className="glass rounded-3xl p-8 shadow-card sm:p-10">
+        <div className="glass rounded-lg p-8 shadow-card sm:p-10">
           <LogoMark className="size-10" />
           <h1 className="mt-6 font-display text-3xl font-semibold tracking-tight">{title}</h1>
           <p className="mt-2 text-sm text-muted-foreground">{subtitle}</p>

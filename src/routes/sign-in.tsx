@@ -14,7 +14,7 @@ function SignInPage() {
   return (
     <AuthCard
       title="Welcome back"
-      subtitle="Sign in to continue with Pupil Agent."
+      subtitle="Pupil accounts are coming soon. This form is a preview."
       submitLabel="Sign In"
       fields={[
         { id: "email", label: "Email", type: "email", placeholder: "you@company.com", autoComplete: "email" },

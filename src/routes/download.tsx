@@ -32,7 +32,7 @@ function DownloadPage() {
       <PageHero
         eyebrow="Download"
         title={<>Get <span className="text-gradient">Pupil Agent.</span></>}
-        description="One workspace. Multiple models. Unlimited possibilities. Free to start."
+        description="One workspace for macOS, Windows, and Linux. Downloads are coming soon."
       />
       <section className="mx-auto grid max-w-5xl gap-4 px-5 pb-32 pt-12 sm:grid-cols-3 md:px-8">
         {PLATFORMS.map((p, i) => (
@@ -50,7 +50,7 @@ function DownloadPage() {
                 className="relative z-10 mt-2 w-full"
                 onClick={() => toast(`Pupil Agent for ${p.name} is coming soon`, { description: "We'll let you know the moment it's ready." })}
               >
-                <Download /> Download
+                <Download /> Coming soon
               </Button>
             </SpotlightCard>
           </Reveal>

@@ -30,3 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Site sections live in src/components/site (main) and src/components/agent (merged second site); all animation uses `motion/react`, never framer-motion, so one library drives everything.
+- Both site families re-export the shared reduced-motion-aware reveal in `src/components/site/motion.tsx`; one timing and viewport policy prevents mismatched entrances and invisible mobile sections.
+- Shared visual roles and glass treatments live in `src/styles.css`; components consume semantic tokens to keep the merged pages consistent.
+- The merged component families share the site iris mark and final CTA via re-exports; a single brand and closing section avoids divergent page styles.

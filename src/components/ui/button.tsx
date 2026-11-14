@@ -16,8 +16,8 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        hero: "relative overflow-hidden bg-gradient-primary text-primary-foreground shadow-glow hover:brightness-110 active:scale-[0.98] transition-all duration-200",
-        glow: "relative overflow-hidden bg-gradient-primary text-primary-foreground shadow-glow btn-shimmer hover:brightness-110 active:scale-[0.98] transition-all duration-200",
+        hero: "relative overflow-hidden bg-foreground text-background shadow-card hover:bg-foreground/90 active:scale-[0.98] transition-all duration-200",
+        glow: "relative overflow-hidden bg-gradient-primary text-primary-foreground shadow-glow hover:brightness-110 active:scale-[0.98] transition-all duration-200",
         glass:
           "glass text-foreground hover:bg-accent hover:border-primary/40 active:scale-[0.98] transition-all duration-200",
         subtle:
@@ -28,7 +28,7 @@ const buttonVariants = cva(
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
-        xl: "h-12 rounded-xl px-7 text-[15px]",
+        xl: "h-12 rounded-lg px-7 text-[15px]",
       },
     },
     defaultVariants: {

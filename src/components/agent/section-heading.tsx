@@ -45,8 +45,8 @@ export function SectionHeading({
           <Eyebrow>{eyebrow}</Eyebrow>
         </Reveal>
       )}
-      <Tag className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.035em] sm:text-5xl md:text-6xl">
-        <TextReveal text={title} wordClassName="text-gradient pb-[0.06em]" />
+      <Tag className="text-balance font-display text-3xl font-semibold leading-[1.1] sm:text-4xl md:text-5xl">
+        <TextReveal text={title} wordClassName="pb-[0.06em]" stagger={0.035} />
       </Tag>
       {description && (
         <Reveal delay={0.15}>

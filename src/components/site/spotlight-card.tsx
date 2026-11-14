@@ -15,7 +15,7 @@ export function SpotlightCard({ className, children, ...props }: HTMLAttributes<
         el.style.setProperty("--y", `${e.clientY - r.top}px`);
       }}
       className={cn(
-        "group spotlight relative overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-colors duration-300 hover:border-primary/30",
+        "premium-card group spotlight relative overflow-hidden rounded-lg border border-border bg-card shadow-card hover:border-border-strong",
         className,
       )}
       {...props}

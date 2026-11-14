@@ -15,7 +15,7 @@ export function WhyPupil() {
           }
           description="Pupil is designed around ownership — of your data, your models and your workflow."
         />
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {WHY_PUPIL.map((w, i) => (
             <Reveal key={w.title} delay={(i % 3) * 0.08} className="group bg-background p-8 transition-colors hover:bg-surface">
               <w.icon className="size-6 text-primary transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110" />

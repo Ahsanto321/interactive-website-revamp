@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Bot,
   Check,
@@ -14,7 +14,6 @@ import {
   Paperclip,
   Play,
   Plus,
-  Search,
   Send,
   Settings2,
   Sparkles,
@@ -28,6 +27,7 @@ import { PupilMark } from "./logo";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 import { StatusBadge } from "./models-section";
+import { Button } from "@/components/ui/button";
 
 type Tab = "chat" | "code" | "agent" | "settings";
 type Msg = { role: "user" | "assistant"; text: string; model?: string };
@@ -58,7 +58,7 @@ function pickReply(prompt: string) {
 function ModelSelector({ value, onChange }: { value: string; onChange: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const current = MODELS.find((m) => m.id === value) ?? MODELS[0]!;
+  const current = MODELS.find((m) => m.id === value) ?? MODELS[0];
 
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -68,9 +68,11 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
+  if (!current) return null;
+
   return (
     <div ref={ref} className="relative">
-      <button
+      <Button variant="ghost"
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
@@ -80,7 +82,7 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
         <current.icon className="size-3.5 text-primary" />
         <span className="font-medium">{current.name}</span>
         <ChevronDown className={cn("size-3 transition-transform", open && "rotate-180")} />
-      </button>
+      </Button>
       <AnimatePresence>
         {open && (
           <motion.ul
@@ -93,7 +95,7 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
           >
             {MODELS.map((m) => (
               <li key={m.id}>
-                <button
+                <Button variant="ghost"
                   type="button"
                   role="option"
                   aria-selected={m.id === value}
@@ -101,7 +103,7 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
                     onChange(m.id);
                     setOpen(false);
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors hover:bg-accent"
+                  className="h-auto min-h-11 flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors hover:bg-accent"
                 >
                   <m.icon className="size-4 text-primary" />
                   <span className="flex-1">
@@ -109,7 +111,7 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
                     <span className="block text-muted-foreground">{m.tagline}</span>
                   </span>
                   {m.id === value && <Check className="size-3.5 text-primary" />}
-                </button>
+                </Button>
               </li>
             ))}
           </motion.ul>
@@ -121,6 +123,9 @@ function ModelSelector({ value, onChange }: { value: string; onChange: (id: stri
 
 /* ---------------- Chat ---------------- */
 function ChatPanel({ model }: { model: string }) {
+  const reduce = useReducedMotion();
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  useEffect(() => () => { if (timer.current) clearInterval(timer.current); }, []);
   const modelName = MODELS.find((m) => m.id === model)?.name ?? "Pupiill";
   const [messages, setMessages] = useState<Msg[]>([
     { role: "user", text: "How should I structure a new TanStack project?" },
@@ -135,7 +140,7 @@ function ChatPanel({ model }: { model: string }) {
   const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
+    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "auto" });
   }, [messages]);
 
   const submit = (e?: FormEvent) => {
@@ -145,10 +150,15 @@ function ChatPanel({ model }: { model: string }) {
     setInput("");
     setStreaming(true);
     const reply = pickReply(text);
+    if (reduce) {
+      setMessages((m) => [...m, { role: "user", text }, { role: "assistant", model: modelName, text: reply }]);
+      setStreaming(false);
+      return;
+    }
     setMessages((m) => [...m, { role: "user", text }, { role: "assistant", model: modelName, text: "" }]);
     let i = 0;
     const id = setInterval(() => {
-      i += 3;
+      i += 6;
       setMessages((m) => {
         const copy = [...m];
         const last = copy[copy.length - 1];
@@ -159,7 +169,8 @@ function ChatPanel({ model }: { model: string }) {
         clearInterval(id);
         setStreaming(false);
       }
-    }, 18);
+    }, 36);
+    timer.current = id;
   };
 
   return (
@@ -191,14 +202,14 @@ function ChatPanel({ model }: { model: string }) {
 
       <div className="flex flex-wrap gap-2 px-4 pb-2 md:px-6">
         {["Refactor my code", "Is Ollama private?", "Plan my launch"].map((s) => (
-          <button
+          <Button variant="ghost"
             key={s}
             type="button"
             onClick={() => setInput(s)}
             className="rounded-full border border-border-strong px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
           >
             {s}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -213,14 +224,14 @@ function ChatPanel({ model }: { model: string }) {
             className="min-w-0 flex-1 bg-transparent py-1 text-sm outline-none placeholder:text-muted-foreground"
           />
           <Mic className="hidden size-4 shrink-0 text-muted-foreground sm:block" />
-          <button
+          <Button variant="ghost"
             type="submit"
             disabled={!input.trim() || streaming}
             aria-label="Send message"
             className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-primary text-primary-foreground transition-all hover:brightness-110 active:scale-95 disabled:opacity-40"
           >
             <Send className="size-3.5" />
-          </button>
+          </Button>
         </div>
       </form>
     </div>
@@ -249,10 +260,13 @@ const FIXED = [
 ];
 
 function CodePanel() {
+  const reduce = useReducedMotion();
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const [state, setState] = useState<"idle" | "working" | "done">("idle");
   const run = () => {
     setState("working");
-    setTimeout(() => setState("done"), 1400);
+    timer.current = setTimeout(() => setState("done"), reduce ? 0 : 1400);
   };
   const lines = state === "done" ? FIXED : ORIGINAL;
 
@@ -284,7 +298,7 @@ function CodePanel() {
       <div className="flex min-w-0 flex-col">
         <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2">
           <span className="font-mono text-xs text-muted-foreground">src/hooks/use-user.ts</span>
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={state === "done" ? () => setState("idle") : run}
             disabled={state === "working"}
@@ -298,7 +312,7 @@ function CodePanel() {
               <Wand2 className="size-3.5" />
             )}
             {state === "working" ? "Refactoring…" : state === "done" ? "Reset" : "Refactor with Pupil"}
-          </button>
+          </Button>
         </div>
         <div className="scrollbar-none flex-1 overflow-auto p-4 font-mono text-[12px] leading-6">
           <AnimatePresence mode="wait">
@@ -348,11 +362,13 @@ const STEPS = [
 ];
 
 function AgentPanel() {
+  const reduce = useReducedMotion();
   const [done, setDone] = useState(0);
   useEffect(() => {
-    const id = setInterval(() => setDone((d) => (d >= STEPS.length + 2 ? 0 : d + 1)), 1100);
+    if (reduce) { setDone(STEPS.length); return; }
+    const id = setInterval(() => setDone((d) => Math.min(STEPS.length, d + 1)), 1100);
     return () => clearInterval(id);
-  }, []);
+  }, [reduce]);
   const progress = Math.min(done, STEPS.length) / STEPS.length;
 
   return (
@@ -460,11 +476,11 @@ export function ProductShowcase() {
               A workspace that <span className="text-gradient">actually works.</span>
             </>
           }
-          description="This isn't a screenshot. Switch tabs, change models, send a message, run the agent."
+          description="One place for your conversations, code, agents, and models."
         />
 
         <Reveal className="mt-16" y={40}>
-          <div className="border-glow overflow-hidden rounded-2xl bg-surface shadow-card">
+          <div className="overflow-hidden rounded-lg border border-border-strong bg-surface shadow-card">
             <div className="grid h-[640px] grid-cols-1 md:h-[600px] md:grid-cols-[220px_1fr]">
               {/* sidebar */}
               <aside className="hidden flex-col gap-1 border-r border-border bg-sidebar p-3 md:flex">
@@ -473,11 +489,10 @@ export function ProductShowcase() {
                   <span className="font-display text-sm font-semibold">Pupil Agent</span>
                 </div>
                 <div className="mb-3 flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs text-muted-foreground">
-                  <Search className="size-3.5" /> Search
-                  <kbd className="ml-auto rounded bg-secondary px-1.5 font-mono text-[10px]">⌘K</kbd>
+                  <Sparkles className="size-3.5" /> Interactive preview
                 </div>
                 {TABS.map((t) => (
-                  <button
+                  <Button variant="ghost"
                     key={t.id}
                     type="button"
                     onClick={() => setTab(t.id)}
@@ -495,7 +510,7 @@ export function ProductShowcase() {
                     )}
                     <t.icon className="relative size-4" />
                     <span className="relative">{t.label}</span>
-                  </button>
+                  </Button>
                 ))}
                 <div className="mt-5 px-2.5 text-[11px] uppercase tracking-wider text-muted-foreground">
                   Recent
@@ -505,13 +520,13 @@ export function ProductShowcase() {
                     {c}
                   </div>
                 ))}
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() => setTab("chat")}
                   className="mt-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-border-strong py-2 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                 >
                   <Plus className="size-3.5" /> New chat
-                </button>
+                </Button>
               </aside>
 
               {/* main */}
@@ -520,7 +535,7 @@ export function ProductShowcase() {
                   {/* mobile tabs */}
                   <div className="scrollbar-none flex gap-1 overflow-x-auto md:hidden">
                     {TABS.map((t) => (
-                      <button
+                      <Button variant="ghost"
                         key={t.id}
                         type="button"
                         onClick={() => setTab(t.id)}
@@ -531,11 +546,11 @@ export function ProductShowcase() {
                         )}
                       >
                         <t.icon className="size-4" />
-                      </button>
+                      </Button>
                     ))}
                   </div>
                   <span className="hidden text-sm font-medium capitalize md:inline">
-                    {TABS.find((t) => t.id === tab)?.label}
+                    {TABS.find((t) => t.id === tab)?.label} <span className="ml-2 text-xs text-muted-foreground">Simulated demo</span>
                   </span>
                   <ModelSelector value={model} onChange={setModel} />
                 </div>
