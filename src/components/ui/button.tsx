@@ -17,6 +17,7 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         hero: "relative overflow-hidden bg-gradient-primary text-primary-foreground shadow-glow hover:brightness-110 active:scale-[0.98] transition-all duration-200",
+        glow: "relative overflow-hidden bg-gradient-primary text-primary-foreground shadow-glow btn-shimmer hover:brightness-110 active:scale-[0.98] transition-all duration-200",
         glass:
           "glass text-foreground hover:bg-accent hover:border-primary/40 active:scale-[0.98] transition-all duration-200",
         subtle:
