@@ -21,7 +21,7 @@ export function Pricing({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
       <div className="mt-16 grid gap-5 lg:grid-cols-3">
         {plans.map((p, i) => (
           <Reveal key={p.id} delay={i * 0.1} className="h-full">
-            <div className={cn("relative h-full rounded-3xl", p.highlighted && "bg-gradient-brand p-px shadow-glow-lg")}>
+            <div className={cn("relative h-full rounded-lg", p.highlighted && "bg-primary/40 p-px shadow-glow-lg")}>
               {p.highlighted && (
                 <span className="eyebrow absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-gradient-brand px-3 py-1 text-[0.6rem] text-primary-foreground shadow-glow">
                   Most popular
@@ -39,7 +39,7 @@ export function Pricing({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
                     asChild
                     variant={p.highlighted ? "glow" : "glass"}
                     size="lg"
-                    className="mt-8 w-full rounded-full"
+                    className="mt-8 w-full rounded-lg"
                   >
                     <Link to="/get-started">{p.cta}</Link>
                   </Button>
